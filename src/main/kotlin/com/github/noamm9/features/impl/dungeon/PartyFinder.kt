@@ -16,6 +16,7 @@ import com.github.noamm9.utils.NumbersUtils.toFixed
 import com.github.noamm9.utils.dungeons.enums.DungeonClass
 import com.github.noamm9.utils.items.ItemRarity
 import com.github.noamm9.utils.items.ItemUtils.lore
+import com.github.noamm9.utils.items.ItemUtils.unformattedLore
 import com.github.noamm9.utils.network.ProfileUtils
 import com.github.noamm9.utils.network.cache.ProfileCache
 import com.github.noamm9.utils.render.Render2D.drawString
@@ -89,10 +90,9 @@ object PartyFinder: Feature(), ICommandProvider {
             val classes = mutableListOf<String>()
             var levelRequired = 0
 
-            for (line in item.lore) {
-                val cleanLine = line.removeFormatting()
-                if (showLevelReq.value) levelRequiredRegex.find(cleanLine)?.groupValues?.get(1)?.toInt()?.let { levelRequired = it }
-                if (showMissingOverlay.value) partyMembersRegex.matchEntire(cleanLine)?.destructured?.let { classes.add(it.component2()) }
+            for (line in item.unformattedLore) {
+                if (showLevelReq.value) levelRequiredRegex.find(line)?.groupValues?.get(1)?.toInt()?.let { levelRequired = it }
+                if (showMissingOverlay.value) partyMembersRegex.matchEntire(line)?.destructured?.let { classes.add(it.component2()) }
             }
 
             event.context.pose().translate(event.slot.x.toFloat(), event.slot.y.toFloat())
