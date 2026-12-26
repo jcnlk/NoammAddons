@@ -240,7 +240,9 @@ open class FeatureConfigWindow(feature: Feature): FeatureWindow(feature) {
     fun scrollToSetting(query: String) {
         val cleanQuery = query.normalize()
         if (feature.name.normalize().contains(cleanQuery)) return
-        val widget = widgets.firstOrNull { it.config.visibility() && it.name.normalize().contains(cleanQuery) } ?: return
+        val widget = widgets.firstOrNull { it.config.visibility() && it.name.normalize().contains(cleanQuery) }
+            ?: categories.filter { it.name.normalize().contains(cleanQuery) }.flatMap { it.widgets }.firstOrNull { it.config.visibility() }
+            ?: return
         if (useSidebar) selectedCategory = categories.first { widget in it.widgets }
         scroll.scrollTo(currentWidgets.filter { it.config.visibility() }.takeWhile { it !== widget }.sumOf { it.height + settingSpacing.toInt() } - 40f)
         highlightedWidget = widget
